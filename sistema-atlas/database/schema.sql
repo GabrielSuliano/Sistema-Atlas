@@ -57,11 +57,11 @@ CREATE TABLE atividades (
         ON DELETE CASCADE
 );
 
--- Dados iniciais para demonstração em portfólio.
+-- Dados inteiramente sintéticos para demonstração. Domínios example.invalid não recebem e-mail.
 INSERT INTO clientes (nome_empresa, contato_email, telefone, setor) VALUES
-('Grupo Horizonte', 'contato@grupohorizonte.com.br', '(11) 99999-0001', 'Construção Civil'),
-('Alfa Distribuição', 'compras@alfadistribuicao.com.br', '(21) 98888-0002', 'Logística'),
-('Norte Tech', 'comercial@nortetech.com.br', '(31) 97777-0003', 'Tecnologia');
+('Empresa Demonstração 1', 'contato1@example.invalid', '00000000000', 'Construção Civil'),
+('Empresa Demonstração 2', 'contato2@example.invalid', '00000000000', 'Logística'),
+('Empresa Demonstração 3', 'contato3@example.invalid', '00000000000', 'Tecnologia');
 
 INSERT INTO oportunidades (cliente_id, titulo, valor_estimado, status, probabilidade, data_fechamento_prevista) VALUES
 (1, 'Implantação de CRM corporativo', 85000.00, 'Proposta', 70, '2026-04-30'),
@@ -69,6 +69,6 @@ INSERT INTO oportunidades (cliente_id, titulo, valor_estimado, status, probabili
 (3, 'Licenciamento anual de plataforma', 45000.00, 'Qualificação', 40, '2026-06-10');
 
 INSERT INTO atividades (oportunidade_id, tipo, descricao, data_atividade, responsavel, concluida) VALUES
-(1, 'Reunião', 'Apresentação técnica para diretoria', '2026-03-18', 'Camila Rocha', 0),
-(2, 'Ligação', 'Alinhamento de escopo e cronograma', '2026-03-20', 'Paulo Mendes', 0),
-(3, 'E-mail', 'Envio de proposta comercial inicial', '2026-03-16', 'Ana Souza', 1);
+(1, 'Reunião', 'Apresentação técnica para diretoria', '2026-03-18', 'Responsável Exemplo 1', 0),
+(2, 'Ligação', 'Alinhamento de escopo e cronograma', '2026-03-20', 'Responsável Exemplo 2', 0),
+(3, 'E-mail', 'Envio de proposta comercial inicial', '2026-03-16', 'Responsável Exemplo 3', 1);
