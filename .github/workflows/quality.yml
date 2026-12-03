@@ -1,0 +1,24 @@
+name: PHP e MySQL
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+        ports: ['3306:3306']
+        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=5
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: '3306'
+      DB_USER: root
+      DB_NAME: atlas_ci_test
+    steps:
+      - uses: actions/checkout@v4
+      - run: find . -name '*.php' -print0 | xargs -0 -n 1 php -l
+      - run: php tests/integration.php

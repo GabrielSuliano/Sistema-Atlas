@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../config/banco.php';
+require_once __DIR__ . '/admin-auth.php';
 
 // Lista branca de origens permitidas para chamadas CORS no ambiente local.
 $origens_permitidas = [
@@ -192,6 +193,7 @@ if (!in_array($entidade, $entidades_permitidas, true)) {
     enviar_resposta_json(404, false, 'Rota não encontrada.');
 }
 
+exigirAdministrador();
 $conexao = obter_conexao_banco();
 
 try {
