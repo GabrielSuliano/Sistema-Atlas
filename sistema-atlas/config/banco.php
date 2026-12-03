@@ -1,11 +1,11 @@
 <?php
 
 // Configurações principais de acesso ao MySQL no XAMPP.
-$host_banco = '127.0.0.1';
-$porta_banco = '3306';
-$nome_banco = 'sistema_atlas';
-$usuario_banco = 'root';
-$senha_banco = '';
+$host_banco = getenv('DB_HOST') ?: '127.0.0.1';
+$porta_banco = getenv('DB_PORT') ?: '3306';
+$nome_banco = getenv('DB_NAME') ?: 'sistema_atlas';
+$usuario_banco = getenv('DB_USER') ?: 'root';
+$senha_banco = getenv('DB_PASS') ?: '';
 
 /**
  * Retorna uma conexão PDO única para toda a aplicação.

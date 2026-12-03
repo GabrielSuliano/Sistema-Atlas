@@ -93,7 +93,7 @@ Projeto de portfolio com foco em CRUD, dashboard comercial, organizacao full sta
 
 ## Arquitetura, API e banco
 
-`public/app.js` envia JSON ao front controller `api/index.php`, que valida entradas e usa `config/banco.php` para acessar MySQL via PDO. Não há autenticação: o projeto demonstra CRUD e modelagem de CRM e precisa de controle de acesso antes de receber dados reais.
+`public/app.js` envia JSON ao front controller `api/index.php`, que valida entradas e usa `config/banco.php` para acessar MySQL via PDO. A API exige autenticação administrativa configurada no ambiente. Sem configuração, recusa acesso com 503; sem credenciais válidas, responde 401.
 
 ```mermaid
 erDiagram
@@ -107,8 +107,10 @@ As FKs usam atualização/exclusão em cascata. **`database/schema.sql` contém 
 
 ## Configuração efetiva
 
-Requer PHP 8+, PDO MySQL e mbstring. A conexão é definida diretamente em `sistema-atlas/config/banco.php`; **não há suporte a `.env` ou `DB_*`**. Ajuste sua cópia local para banco de desenvolvimento sem versionar credenciais. Os arquivos `.htaccess` anteriormente mencionados no README interno não estão versionados; a proteção de `config/` e do SQL depende da configuração real do servidor.
+Requer PHP 8+, PDO MySQL e mbstring. Configure `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`, `ADMIN_USER` e `ADMIN_PASSWORD_HASH` no processo PHP. `.env.example` é apenas referência; não há loader dotenv. Gere o hash com `password_hash` para uma senha exclusiva, sem versioná-lo. Os arquivos `.htaccess` anteriormente mencionados no README interno não estão versionados; a proteção de `config/` e do SQL depende da configuração real do servidor.
 
 ## Testes e evolução
 
-Não há suíte automatizada ou deploy verificado. Rate limit por arquivo temporário e CORS local não substituem autorização. Prioridades: login/perfis, testes das FKs/cascatas e proteção dos arquivos de configuração. Não há licença versionada.
+Há teste de integração HTTP/MySQL para controle de acesso e leitura/criação/exclusão de cliente. Autenticação HTTP Basic exige HTTPS fora do loopback; configure corretamente o servidor/proxy e limite tentativas. Sem deploy verificado. Perfis individuais e auditoria de ações continuam como evolução. Não há licença versionada.
+
+Para autenticar, abra `sistema-atlas/api/index.php?entidade=dashboard` no navegador; depois volte ao painel. As credenciais são verificadas pelo servidor. O teste `php tests/integration.php` exige banco novo com nome terminado em `_test`.
